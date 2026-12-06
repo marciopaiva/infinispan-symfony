@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - `InfinispanAdapter`, a Symfony cache adapter (PSR-6 and Symfony Cache
@@ -19,3 +21,6 @@ follows [Semantic Versioning](https://semver.org/).
   `infinispan.lock.store`.
 - Symfony 7.4 and 8, on PHP 8.2 to 8.5, with the `infinispan` extension
   0.2.
+
+[Unreleased]: https://github.com/marciopaiva/infinispan-symfony/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/marciopaiva/infinispan-symfony/releases/tag/v0.1.0
