@@ -19,10 +19,16 @@ installs a prebuilt binary (x86_64 and arm64, glibc 2.36+ or musl):
 pie install marciopaiva/infinispan-php
 ```
 
-Then the bundle. Symfony Flex registers it in `config/bundles.php`:
+Then the bundle:
 
 ```sh
 composer require marciopaiva/infinispan-symfony
+```
+
+If Symfony Flex did not add it to `config/bundles.php`, add it there:
+
+```php
+Infinispan\Symfony\InfinispanBundle::class => ['all' => true],
 ```
 
 The server needs the caches the services use, `symfony-cache`,
@@ -51,8 +57,13 @@ framework:
         app: cache.adapter.infinispan
     session:
         handler_id: infinispan.session.handler
-    lock: infinispan.lock.store
 ```
+
+Locks need no framework setting. `framework.lock` takes only connections
+it knows, not a ready-made store, so the bundle provides
+`infinispan.lock.factory` and makes it the application's default
+`LockFactory`, in place of FrameworkBundle's local flock store. Set
+`infinispan.lock.replace_default: false` to keep FrameworkBundle's.
 
 Every option, with its default:
 
@@ -79,6 +90,7 @@ infinispan:
         ttl: ~                      # seconds; session.gc_maxlifetime when not set
     lock:
         initial_ttl: 300
+        replace_default: true       # infinispan.lock.factory becomes the LockFactory
 ```
 
 Any value can be an `%env()%` placeholder; the client is built from them

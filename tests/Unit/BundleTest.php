@@ -30,6 +30,7 @@ final class BundleTest extends TestCase
         $this->assertTrue($this->container->has('infinispan.client'));
         $this->assertTrue($this->container->has('infinispan.session.handler'));
         $this->assertTrue($this->container->has('infinispan.lock.store'));
+        $this->assertTrue($this->container->has(\Symfony\Component\Lock\LockFactory::class), 'the bundle provides the LockFactory');
         $this->assertFalse($this->container->initialized('infinispan.client'));
     }
 

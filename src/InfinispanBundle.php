@@ -12,14 +12,22 @@ use Infinispan\Symfony\Session\InfinispanSessionHandler;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use Symfony\Component\Lock\LockFactory;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 /**
  * Registers the Infinispan client and services for the cache adapter
  * (cache.adapter.infinispan), the session handler
- * (infinispan.session.handler) and the lock store (infinispan.lock.store).
+ * (infinispan.session.handler), the lock store (infinispan.lock.store) and
+ * a lock factory on it (infinispan.lock.factory).
+ *
+ * framework.lock cannot take a ready-made store, only connections it
+ * knows, and FrameworkBundle defaults to a local flock store. So this
+ * bundle provides the factory itself and, unless lock.replace_default is
+ * false, makes it the application's default LockFactory.
  *
  * Nothing connects while the container is built: the client connects
  * when a service first uses it, and the extension keeps the connection
@@ -76,6 +84,8 @@ final class InfinispanBundle extends AbstractBundle
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->integerNode('initial_ttl')->defaultValue(300)->min(1)->end()
+                        ->booleanNode('replace_default')->defaultTrue()
+                            ->info("Make infinispan.lock.factory the application's LockFactory, in place of FrameworkBundle's.")->end()
                     ->end()
                 ->end()
             ->end();
@@ -129,5 +139,32 @@ final class InfinispanBundle extends AbstractBundle
         $services->set('infinispan.lock.store', InfinispanStore::class)
             ->public()
             ->args([service('infinispan.cache.locks'), $config['lock']['initial_ttl']]);
+
+        $services->set('infinispan.lock.factory', LockFactory::class)
+            ->public()
+            ->args([service('infinispan.lock.store')])
+            ->call('setLogger', [service('logger')->ignoreOnInvalid()])
+            ->tag('monolog.logger', ['channel' => 'lock']);
+
+        if ($config['lock']['replace_default']) {
+            $builder->setParameter('infinispan.lock.replace_default', true);
+        }
+    }
+
+    public function build(ContainerBuilder $container): void
+    {
+        // A compiler pass, since FrameworkBundle sets its own aliases
+        // after this bundle's extension has run.
+        $container->addCompilerPass(new class implements CompilerPassInterface {
+            public function process(ContainerBuilder $container): void
+            {
+                if (! $container->hasParameter('infinispan.lock.replace_default')) {
+                    return;
+                }
+                foreach ([LockFactory::class, 'lock.factory'] as $id) {
+                    $container->setAlias($id, 'infinispan.lock.factory')->setPublic(true);
+                }
+            }
+        });
     }
 }

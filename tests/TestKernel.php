@@ -48,11 +48,10 @@ final class TestKernel extends Kernel
             'secret' => 'test',
             'http_method_override' => false,
             'session' => ['handler_id' => 'infinispan.session.handler', 'storage_factory_id' => 'session.storage.factory.mock_file'],
-            'lock' => 'infinispan.lock.store',
             'cache' => [
                 'app' => 'cache.adapter.infinispan',
                 'pools' => [
-                    'pool.short' => ['adapter' => 'cache.adapter.infinispan', 'default_lifetime' => 120],
+                    'pool.short' => ['adapter' => 'cache.adapter.infinispan', 'default_lifetime' => 120, 'public' => true],
                 ],
             ],
         ]);
