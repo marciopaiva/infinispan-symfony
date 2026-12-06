@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-06
+
 ### Added
 
 - `bin/console infinispan:caches`, which creates the caches the
@@ -15,7 +17,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Requires the `infinispan` extension 0.3, for its administration API,
+- Requires the `infinispan` extension 0.3 or 0.4, for its administration
+  API,
   and `symfony/console`.
 
 ## [0.1.0] - 2026-12-06
