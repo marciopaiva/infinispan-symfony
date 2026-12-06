@@ -43,6 +43,7 @@ ENV
 cp "$package/ci/app/SmokeController.php" src/Controller/SmokeController.php
 
 php bin/console cache:clear --quiet
+php bin/console infinispan:caches
 php bin/console cache:pool:clear cache.app
 php -S 127.0.0.1:8124 -t public >"$app/serve.log" 2>&1 &
 trap 'kill %1 2>/dev/null || true' EXIT

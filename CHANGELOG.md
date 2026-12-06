@@ -7,6 +7,17 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `bin/console infinispan:caches`, which creates the caches the
+  services use when they are missing, with the configuration in
+  `infinispan.cache_configuration`.
+
+### Changed
+
+- Requires the `infinispan` extension 0.3, for its administration API,
+  and `symfony/console`.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

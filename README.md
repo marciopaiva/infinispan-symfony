@@ -8,7 +8,8 @@ extension](https://github.com/marciopaiva/infinispan-hotrod-rs/tree/main/php-ext
 which keeps one connection per PHP process: a PHP-FPM worker connects once
 and reuses it for every request.
 
-**Status: 0.1, early.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux.
+**Status: 0.1, early.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux, with
+the `infinispan` extension 0.3.
 
 ## Install
 
@@ -32,15 +33,19 @@ Infinispan\Symfony\InfinispanBundle::class => ['all' => true],
 ```
 
 The server needs the caches the services use, `symfony-cache`,
-`symfony-sessions` and `symfony-locks` by default, for example:
+`symfony-sessions` and `symfony-locks` by default. Once the connection
+is configured (below), create the missing ones:
 
-```xml
-<local-cache name="symfony-cache"/>
-<local-cache name="symfony-sessions"/>
-<local-cache name="symfony-locks"/>
+```sh
+php bin/console infinispan:caches
 ```
 
-Use distributed caches on a cluster.
+It creates each missing cache as a distributed cache, or with
+`infinispan.cache_configuration` (XML, JSON or YAML), and leaves
+existing ones alone. `--volatile` keeps them out of the server's
+configuration, so a restart removes them. The user needs the server's
+admin permission. Caches can also be defined in the server's own
+configuration instead.
 
 ## Configure
 
@@ -85,6 +90,7 @@ infinispan:
         cache: symfony-cache
         sessions: symfony-sessions
         locks: symfony-locks
+    cache_configuration: '<distributed-cache>...</distributed-cache>'   # for infinispan:caches
     session:
         prefix: ''
         ttl: ~                      # seconds; session.gc_maxlifetime when not set

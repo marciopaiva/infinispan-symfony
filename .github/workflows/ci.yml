@@ -12,7 +12,7 @@ permissions:
 env:
   # The infinispan extension release whose prebuilt binary the tests load,
   # from marciopaiva/infinispan-php.
-  EXTENSION_VERSION: "0.2.0"
+  EXTENSION_VERSION: "0.3.0"
 
 jobs:
   test:
@@ -45,7 +45,7 @@ jobs:
         run: |
           version="${{ matrix.symfony }}"; [ "$version" = 8 ] && version="^8.0" || version="$version.*"
           with=""
-          for package in cache config dependency-injection http-foundation http-kernel lock framework-bundle; do
+          for package in cache config console dependency-injection http-foundation http-kernel lock framework-bundle; do
             with="$with --with symfony/$package:$version"
           done
           composer update --prefer-dist --no-interaction --no-progress $with
