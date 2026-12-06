@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to `marciopaiva/infinispan-symfony` are documented
+here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versioning
+follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- `InfinispanAdapter`, a Symfony cache adapter (PSR-6 and Symfony Cache
+  contracts) with versioned namespaces, so each pool clears on its own.
+- `InfinispanSessionHandler`, a Symfony session handler.
+- `InfinispanStore`, a Symfony Lock store that only the holder can
+  refresh or release, using Infinispan's versioned operations.
+- `InfinispanBundle`, which registers the client, the
+  `cache.adapter.infinispan` adapter, `infinispan.session.handler` and
+  `infinispan.lock.store`.
+- Symfony 7.4 and 8, on PHP 8.2 to 8.5, with the `infinispan` extension
+  0.2.

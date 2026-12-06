@@ -1,0 +1,160 @@
+# infinispan-symfony
+
+A Symfony cache adapter, session handler and lock store for
+[Infinispan](https://infinispan.org) and Red Hat Data Grid, with a bundle
+that wires them. It talks Hot Rod, Infinispan's binary protocol, through
+the [`infinispan` PHP
+extension](https://github.com/marciopaiva/infinispan-hotrod-rs/tree/main/php-ext),
+which keeps one connection per PHP process: a PHP-FPM worker connects once
+and reuses it for every request.
+
+**Status: pre-release.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux.
+
+## Install
+
+The extension comes first. [PIE](https://github.com/php/pie) 1.6 or newer
+installs a prebuilt binary (x86_64 and arm64, glibc 2.36+ or musl):
+
+```sh
+pie install marciopaiva/infinispan-php
+```
+
+Then the bundle. Symfony Flex registers it in `config/bundles.php`:
+
+```sh
+composer require marciopaiva/infinispan-symfony
+```
+
+The server needs the caches the services use, `symfony-cache`,
+`symfony-sessions` and `symfony-locks` by default, for example:
+
+```xml
+<local-cache name="symfony-cache"/>
+<local-cache name="symfony-sessions"/>
+<local-cache name="symfony-locks"/>
+```
+
+Use distributed caches on a cluster.
+
+## Configure
+
+`config/packages/infinispan.yaml`:
+
+```yaml
+infinispan:
+    servers: '%env(INFINISPAN_SERVERS)%'     # host:port, separated by commas
+    username: '%env(INFINISPAN_USERNAME)%'   # leave out to skip authentication
+    password: '%env(INFINISPAN_PASSWORD)%'
+
+framework:
+    cache:
+        app: cache.adapter.infinispan
+    session:
+        handler_id: infinispan.session.handler
+    lock: infinispan.lock.store
+```
+
+Every option, with its default:
+
+```yaml
+infinispan:
+    servers: '127.0.0.1:11222'
+    username: ~
+    password: ~
+    sasl_mechanism: SCRAM-SHA-512   # or DIGEST-SHA-256, or PLAIN (only over TLS)
+    tls:
+        enabled: false
+        server_name: ~              # the first server's host
+        ca_file: ~                  # the system trust store when not set
+        cert_file: ~                # with key_file, for mutual TLS
+        key_file: ~
+    timeout: 5                      # seconds, for connecting and each operation
+    max_retries: ~                  # the client's default when not set
+    caches:
+        cache: symfony-cache
+        sessions: symfony-sessions
+        locks: symfony-locks
+    session:
+        prefix: ''
+        ttl: ~                      # seconds; session.gc_maxlifetime when not set
+    lock:
+        initial_ttl: 300
+```
+
+Any value can be an `%env()%` placeholder; the client is built from them
+when it is first used, not when the container is compiled.
+
+## What it does
+
+- **Cache adapter.** `cache.adapter.infinispan` works for `cache.app` and
+  for any pool. Values go through Symfony's marshaller. Namespaces are
+  versioned, as with the Memcached adapter: clearing a pool, for example
+  with `cache:pool:clear`, switches it to a new version, and the old
+  entries stay on the server until they expire. Give pools a
+  `default_lifetime`, or the Infinispan cache an expiration or size
+  limit, if they are cleared often. Tags work through Symfony's
+  `TagAwareAdapter`. A pool can use another Infinispan cache by naming an
+  `Infinispan\Cache` service as its `provider`:
+
+  ```yaml
+  services:
+      infinispan.cache.reports:
+          class: Infinispan\Cache
+          factory: ['@infinispan.client', 'cache']
+          arguments: ['reports']
+
+  framework:
+      cache:
+          pools:
+              cache.reports:
+                  adapter: cache.adapter.infinispan
+                  provider: infinispan.cache.reports
+  ```
+
+- **Sessions.** One entry per session, expiring after the TTL. The server
+  removes expired sessions, so garbage collection does nothing.
+- **Locks.** Acquiring is one `putIfAbsent`. Refreshing and releasing
+  check the lock's token and write only if the entry is unchanged, so a
+  process whose lock expired never extends or releases the lock another
+  process holds now.
+
+The classes need no bundle. With the extension alone:
+
+```php
+$client = new Infinispan\Client(['servers' => 'cache.internal:11222']);
+$pool = new Infinispan\Symfony\Cache\InfinispanAdapter($client->cache('app'), 'app');
+$store = new Infinispan\Symfony\Lock\InfinispanStore($client->cache('locks'));
+```
+
+Failures are the extension's exceptions, such as
+`Infinispan\ConnectionException`. The client connects when the first
+service that needs it is created, so an unreachable server throws there.
+After that, the cache adapter logs and swallows failed operations, as
+Symfony's own adapters do, while the session handler and the lock store
+let them through.
+
+## Tests
+
+Unit tests need the extension but no server:
+
+```sh
+composer install
+vendor/bin/phpunit --testsuite unit
+```
+
+Live tests need Docker for the server:
+
+```sh
+ci/infinispan/setup.sh
+INFINISPAN_LIVE=1 INFINISPAN_USERNAME=testuser INFINISPAN_PASSWORD=testpass \
+  vendor/bin/phpunit --testsuite live
+ci/infinispan/teardown.sh
+```
+
+`ci/app/smoke.sh` creates a fresh Symfony application with the bundle
+and checks the cache, session and lock over HTTP.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT), at your option.

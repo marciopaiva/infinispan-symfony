@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The infinispan extension release whose prebuilt binary the tests load,
+  # from marciopaiva/infinispan-php.
+  EXTENSION_VERSION: "0.2.0"
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}, Symfony ${{ matrix.symfony }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.2", symfony: "7.4" }
+          - { php: "8.3", symfony: "7.4" }
+          - { php: "8.4", symfony: "7.4" }
+          - { php: "8.4", symfony: "8" }
+          - { php: "8.5", symfony: "8" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer
+
+      - name: Install the infinispan extension
+        run: ci/install-extension.sh ${{ matrix.php }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Install dependencies for Symfony ${{ matrix.symfony }}
+        run: |
+          version="${{ matrix.symfony }}"; [ "$version" = 8 ] && version="^8.0" || version="$version.*"
+          with=""
+          for package in cache config dependency-injection http-foundation http-kernel lock framework-bundle; do
+            with="$with --with symfony/$package:$version"
+          done
+          composer update --prefer-dist --no-interaction --no-progress $with
+          composer show symfony/http-kernel | grep -m1 versions
+
+      - name: Unit tests
+        run: vendor/bin/phpunit --testsuite unit
+
+      - name: Start Infinispan
+        run: ci/infinispan/setup.sh
+
+      - name: Live tests
+        run: vendor/bin/phpunit --testsuite live
+        env:
+          INFINISPAN_LIVE: "1"
+          INFINISPAN_SERVERS: 127.0.0.1:11222
+          INFINISPAN_USERNAME: testuser
+          INFINISPAN_PASSWORD: testpass
+
+      - name: Stop Infinispan
+        if: always()
+        run: ci/infinispan/teardown.sh
+
+  app:
+    name: A fresh Symfony app
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer
+
+      - name: Install the infinispan extension
+        run: ci/install-extension.sh 8.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Start Infinispan
+        run: ci/infinispan/setup.sh
+
+      - name: Requests through a fresh app
+        run: ci/app/smoke.sh
+
+      - name: Stop Infinispan
+        if: always()
+        run: ci/infinispan/teardown.sh
+
+  composer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-publish

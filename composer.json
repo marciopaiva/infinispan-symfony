@@ -1,0 +1,41 @@
+{
+    "name": "marciopaiva/infinispan-symfony",
+    "description": "Symfony cache adapter, session handler and lock store, with a bundle, for Infinispan through the infinispan PHP extension",
+    "type": "symfony-bundle",
+    "keywords": ["infinispan", "data-grid", "hot-rod", "symfony", "bundle", "cache", "psr-6", "session", "lock"],
+    "homepage": "https://github.com/marciopaiva/infinispan-symfony",
+    "license": ["MIT", "Apache-2.0"],
+    "support": {
+        "issues": "https://github.com/marciopaiva/infinispan-symfony/issues",
+        "source": "https://github.com/marciopaiva/infinispan-symfony"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-infinispan": "^0.2",
+        "symfony/cache": "^7.4 || ^8.0",
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/http-foundation": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "symfony/lock": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0 || ^12.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Infinispan\\Symfony\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Infinispan\\Symfony\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
