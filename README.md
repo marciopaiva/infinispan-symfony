@@ -8,7 +8,7 @@ extension](https://github.com/marciopaiva/infinispan-hotrod-rs/tree/main/php-ext
 which keeps one connection per PHP process: a PHP-FPM worker connects once
 and reuses it for every request.
 
-**Status: pre-release.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux.
+**Status: 0.1, early.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux.
 
 ## Install
 
@@ -25,7 +25,7 @@ Then the bundle:
 composer require marciopaiva/infinispan-symfony
 ```
 
-If Symfony Flex did not add it to `config/bundles.php`, add it there:
+The bundle has no Flex recipe yet, so add it to `config/bundles.php`:
 
 ```php
 Infinispan\Symfony\InfinispanBundle::class => ['all' => true],
