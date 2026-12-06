@@ -7,6 +7,12 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-06
+
+### Changed
+
+- Accepts the `infinispan` extension 0.5, and CI tests against it.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
