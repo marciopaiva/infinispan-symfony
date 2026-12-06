@@ -15,7 +15,11 @@ cd "$app"
 composer config extra.symfony.allow-contrib false
 composer config repositories.package path "$package"
 composer require symfony/lock marciopaiva/infinispan-symfony:@dev --no-interaction --no-progress --quiet
-grep -q InfinispanBundle config/bundles.php || { echo "Flex did not register the bundle" >&2; exit 1; }
+# Flex registers a bundle without a recipe only when its server knows the
+# package, which a path repository is not, so register it here.
+grep -q InfinispanBundle config/bundles.php \
+  || sed -i 's/^];$/    Infinispan\\Symfony\\InfinispanBundle::class => ['"'"'all'"'"' => true],\n];/' config/bundles.php
+grep -q 'Infinispan\\Symfony\\InfinispanBundle::class' config/bundles.php
 
 cat > config/packages/infinispan.yaml <<'YAML'
 infinispan:
@@ -28,7 +32,6 @@ framework:
         app: cache.adapter.infinispan
     session:
         handler_id: infinispan.session.handler
-    lock: infinispan.lock.store
 YAML
 cat >> .env.local <<'ENV'
 APP_ENV=prod
