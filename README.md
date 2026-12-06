@@ -9,7 +9,7 @@ which keeps one connection per PHP process: a PHP-FPM worker connects once
 and reuses it for every request.
 
 **Status: 0.1, early.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux, with
-the `infinispan` extension 0.3 or 0.4.
+the `infinispan` extension 0.3 to 0.5.
 
 ## Install
 
