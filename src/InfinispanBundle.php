@@ -7,6 +7,7 @@ namespace Infinispan\Symfony;
 use Infinispan\Cache;
 use Infinispan\Client;
 use Infinispan\Symfony\Cache\InfinispanAdapter;
+use Infinispan\Symfony\Command\CreateCachesCommand;
 use Infinispan\Symfony\Lock\InfinispanStore;
 use Infinispan\Symfony\Session\InfinispanSessionHandler;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
@@ -72,6 +73,9 @@ final class InfinispanBundle extends AbstractBundle
                         ->scalarNode('locks')->defaultValue('symfony-locks')->end()
                     ->end()
                 ->end()
+                ->scalarNode('cache_configuration')
+                    ->defaultValue('<distributed-cache><encoding media-type="application/octet-stream"/></distributed-cache>')
+                    ->info('What infinispan:caches creates missing caches with, in XML, JSON or YAML.')->end()
                 ->arrayNode('session')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -101,7 +105,7 @@ final class InfinispanBundle extends AbstractBundle
         $services->set('infinispan.client', Client::class)
             ->public()
             ->factory([ClientFactory::class, 'create'])
-            ->args([array_diff_key($config, array_flip(['caches', 'session', 'lock']))]);
+            ->args([array_diff_key($config, array_flip(['caches', 'session', 'lock', 'cache_configuration']))]);
         $services->alias(Client::class, 'infinispan.client');
 
         foreach ($config['caches'] as $role => $name) {
@@ -139,6 +143,10 @@ final class InfinispanBundle extends AbstractBundle
         $services->set('infinispan.lock.store', InfinispanStore::class)
             ->public()
             ->args([service('infinispan.cache.locks'), $config['lock']['initial_ttl']]);
+
+        $services->set('infinispan.command.caches', CreateCachesCommand::class)
+            ->args([service('infinispan.client'), array_values($config['caches']), $config['cache_configuration']])
+            ->tag('console.command');
 
         $services->set('infinispan.lock.factory', LockFactory::class)
             ->public()

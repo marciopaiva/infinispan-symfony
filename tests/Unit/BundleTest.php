@@ -52,6 +52,16 @@ final class BundleTest extends TestCase
         }
     }
 
+    public function test_the_command_is_registered_without_connecting(): void
+    {
+        $kernel = new TestKernel(['servers' => '127.0.0.1:1', 'timeout' => 1]);
+        $kernel->boot();
+        $application = new \Symfony\Bundle\FrameworkBundle\Console\Application($kernel);
+
+        $this->assertTrue($application->has('infinispan:caches'));
+        $this->assertFalse($this->container->initialized('infinispan.client'));
+    }
+
     public function test_classes(): void
     {
         $this->assertTrue(is_subclass_of(InfinispanAdapter::class, \Psr\Cache\CacheItemPoolInterface::class));
