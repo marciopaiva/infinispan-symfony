@@ -4,6 +4,7 @@
 [![Packagist](https://img.shields.io/packagist/v/marciopaiva/infinispan-symfony.svg)](https://packagist.org/packages/marciopaiva/infinispan-symfony)
 [![Downloads](https://img.shields.io/packagist/dt/marciopaiva/infinispan-symfony.svg)](https://packagist.org/packages/marciopaiva/infinispan-symfony)
 [![PHP](https://img.shields.io/packagist/dependency-v/marciopaiva/infinispan-symfony/php.svg)](https://packagist.org/packages/marciopaiva/infinispan-symfony)
+[![ext-infinispan](https://img.shields.io/packagist/dependency-v/marciopaiva/infinispan-symfony/ext-infinispan.svg?label=ext-infinispan)](https://packagist.org/packages/marciopaiva/infinispan-symfony)
 [![Symfony](https://img.shields.io/packagist/dependency-v/marciopaiva/infinispan-symfony/symfony%2Fhttp-kernel.svg?label=Symfony)](https://packagist.org/packages/marciopaiva/infinispan-symfony)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
@@ -15,8 +16,9 @@ extension](https://github.com/marciopaiva/infinispan-hotrod-rs/tree/main/php-ext
 which keeps one connection per PHP process: a PHP-FPM worker connects once
 and reuses it for every request.
 
-**Status: 0.2, early.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux, with
-the `infinispan` extension 0.3 to 0.5.
+**Status: early, pre-1.0.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux, with
+the `infinispan` extension in the versions the `ext-infinispan` badge
+shows.
 
 ## Install
 
