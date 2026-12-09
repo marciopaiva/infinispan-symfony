@@ -90,9 +90,11 @@ CADDY
     roadrunner)
         composer require runtime/roadrunner-symfony-nyholm spiral/roadrunner-cli --no-interaction --no-progress --quiet
         # The binary to match the spiral/roadrunner Composer installed:
-        # get-binary looks for 3.* unless told otherwise.
+        # get-binary looks for 3.* unless told otherwise. GITHUB_TOKEN,
+        # when set, keeps its GitHub API calls out of the anonymous rate
+        # limit.
         rr_version=$(composer show spiral/roadrunner | sed -n 's/^versions *: \* v\{0,1\}\([0-9]*\)\..*/\1/p')
-        vendor/bin/rr get-binary --no-interaction --quiet --filter="$rr_version.*" >/dev/null
+        vendor/bin/rr get-binary --no-interaction --filter="$rr_version.*" >/dev/null
         cat > .rr.yaml <<'RR'
 version: "3"
 server:

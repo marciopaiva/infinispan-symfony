@@ -124,10 +124,12 @@ jobs:
 
       - name: Requests in worker mode
         run: |
-          docker run --rm --network host -e SERVER=${{ matrix.server }} \
+          docker run --rm --network host -e SERVER=${{ matrix.server }} -e GITHUB_TOKEN \
             -v "$PWD:/package" -v "$RUNNER_TEMP/ext:/ext:ro" \
             -v "$RUNNER_TEMP/ext/99-infinispan.ini:/usr/local/etc/php/conf.d/99-infinispan.ini:ro" \
             "${{ matrix.image }}" sh /package/ci/worker/run.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Stop Infinispan
         if: always()
