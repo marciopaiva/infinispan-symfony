@@ -21,6 +21,9 @@ PHP, such as FrankenPHP, each PHP thread does the same.
 the `infinispan` extension in the versions the `ext-infinispan` badge
 shows.
 
+Moving from Redis? [Coming from Redis](docs/coming-from-redis.md) maps
+each Redis setting to its Infinispan counterpart and lists what has none.
+
 ## Install
 
 The extension comes first. [PIE](https://github.com/php/pie) 1.6 or newer
