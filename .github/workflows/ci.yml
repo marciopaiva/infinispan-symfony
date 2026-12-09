@@ -96,6 +96,45 @@ jobs:
         if: always()
         run: ci/infinispan/teardown.sh
 
+  worker:
+    name: Worker mode, ${{ matrix.server }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # FrankenPHP runs thread-safe PHP; its image's PHP loads
+          # extensions.
+          - { server: frankenphp, image: "dunglas/frankenphp:1-php8.5", php: "8.5", ts: zts }
+          - { server: roadrunner, image: "php:8.4-cli-bookworm", php: "8.4", ts: nts }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the infinispan extension
+        run: |
+          asset="php_infinispan-${EXTENSION_VERSION}_php${{ matrix.php }}-x86_64-linux-glibc-${{ matrix.ts }}.zip"
+          gh release download "$EXTENSION_VERSION" -R marciopaiva/infinispan-php -p "$asset" -D "$RUNNER_TEMP/ext"
+          unzip -o "$RUNNER_TEMP/ext/$asset" -d "$RUNNER_TEMP/ext"
+          echo "extension=/ext/infinispan.so" > "$RUNNER_TEMP/ext/99-infinispan.ini"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Start Infinispan
+        run: ci/infinispan/setup.sh
+
+      - name: Requests in worker mode
+        run: |
+          docker run --rm --network host -e SERVER=${{ matrix.server }} -e GITHUB_TOKEN \
+            -v "$PWD:/package" -v "$RUNNER_TEMP/ext:/ext:ro" \
+            -v "$RUNNER_TEMP/ext/99-infinispan.ini:/usr/local/etc/php/conf.d/99-infinispan.ini:ro" \
+            "${{ matrix.image }}" sh /package/ci/worker/run.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Stop Infinispan
+        if: always()
+        run: ci/infinispan/teardown.sh
+
   composer:
     runs-on: ubuntu-24.04
     steps:
