@@ -7,6 +7,11 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Accepts the `infinispan` extension 0.6, which adds thread-safe PHP
+  (FrankenPHP), and CI tests against it.
+
 ## [0.2.1] - 2026-12-06
 
 ### Changed
