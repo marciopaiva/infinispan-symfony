@@ -161,6 +161,26 @@ After that, the cache adapter logs and swallows failed operations, as
 Symfony's own adapters do, while the session handler and the lock store
 let them through.
 
+## Worker mode
+
+The bundle works in worker mode, where one kernel serves many requests,
+and CI runs a fresh application in it on FrankenPHP and on RoadRunner.
+The extension keeps its connections with the worker: each worker
+connects once, on its first request, and keeps the connection through
+the `kernel.reset` that runs between requests.
+
+- **FrankenPHP** runs thread-safe PHP, which the extension supports
+  from 0.6. Use a FrankenPHP that loads PHP extensions, such as the
+  `dunglas/frankenphp` Docker image, and install the extension in it
+  with `pie install marciopaiva/infinispan-php`. `symfony/runtime` 7.4
+  and later runs FrankenPHP's worker loop without another package. Each
+  PHP thread keeps its own connections.
+- **RoadRunner** runs non-thread-safe PHP, with one set of connections
+  per worker process. CI uses `runtime/roadrunner-symfony-nyholm`.
+
+Calls to Infinispan are synchronous: a worker waits for the server's
+answer before it goes on.
+
 ## Tests
 
 Unit tests need the extension but no server:

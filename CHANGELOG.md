@@ -7,6 +7,11 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- CI runs a fresh application in worker mode on FrankenPHP and
+  RoadRunner, and the README has a worker mode section (#9).
+
 ### Changed
 
 - Accepts the `infinispan` extension 0.6, which adds thread-safe PHP
