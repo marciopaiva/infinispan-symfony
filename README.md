@@ -13,8 +13,9 @@ A Symfony cache adapter, session handler and lock store for
 that wires them. It talks Hot Rod, Infinispan's binary protocol, through
 the [`infinispan` PHP
 extension](https://github.com/marciopaiva/infinispan-hotrod-rs/tree/main/php-ext),
-which keeps one connection per PHP process: a PHP-FPM worker connects once
-and reuses it for every request.
+which keeps its connections for the life of the PHP process: a PHP-FPM
+worker connects once and reuses them for every request. On thread-safe
+PHP, such as FrankenPHP, each PHP thread does the same.
 
 **Status: early, pre-1.0.** Symfony 7.4 and 8, PHP 8.2 to 8.5, Linux, with
 the `infinispan` extension in the versions the `ext-infinispan` badge

@@ -11,7 +11,7 @@
     },
     "require": {
         "php": "^8.2",
-        "ext-infinispan": "^0.3 || ^0.4 || ^0.5",
+        "ext-infinispan": "^0.3 || ^0.4 || ^0.5 || ^0.6",
         "symfony/cache": "^7.4 || ^8.0",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/console": "^7.4 || ^8.0",
