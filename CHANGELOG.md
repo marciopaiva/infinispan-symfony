@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
 ### Added
 
 - CI runs a fresh application in worker mode on FrankenPHP and
