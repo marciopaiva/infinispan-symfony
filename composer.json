@@ -5,6 +5,12 @@
     "keywords": ["infinispan", "data-grid", "hot-rod", "symfony", "bundle", "cache", "psr-6", "session", "lock"],
     "homepage": "https://github.com/marciopaiva/infinispan-symfony",
     "license": ["MIT", "Apache-2.0"],
+    "authors": [
+        {
+            "name": "Marcio Paiva Barbosa",
+            "homepage": "https://github.com/marciopaiva"
+        }
+    ],
     "support": {
         "issues": "https://github.com/marciopaiva/infinispan-symfony/issues",
         "source": "https://github.com/marciopaiva/infinispan-symfony"
