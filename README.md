@@ -205,6 +205,13 @@ ci/infinispan/teardown.sh
 `ci/app/smoke.sh` creates a fresh Symfony application with the bundle
 and checks the cache, session and lock over HTTP.
 
+## Questions and bug reports
+
+Ask questions in the
+[Discussions](https://github.com/marciopaiva/infinispan-hotrod-rs/discussions)
+of the source repository, shared by every Infinispan package here.
+Report bugs in this package as [issues](../../issues).
+
 ## License
 
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
