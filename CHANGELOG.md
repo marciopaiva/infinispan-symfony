@@ -7,10 +7,17 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-11
+
 ### Added
 
 - A guide for applications that use Redis today,
   `docs/coming-from-redis.md` (#8).
+
+### Changed
+
+- Accept version 0.7 of the infinispan extension, which adds a `uri`
+  option, and test against it in CI.
 
 ## [0.2.2] - 2026-12-09
 
