@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-11
+
 ### Added
 
 - A guide for applications that use Redis today,
