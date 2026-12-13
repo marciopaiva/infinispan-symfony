@@ -24,6 +24,7 @@ final class ClientFactoryTest extends TestCase
             'tls' => ['server_name' => 'grid', 'ca_file' => '/ca.pem'],
             'timeout' => 2.5,
             'max_retries' => 3,
+            'intelligence' => 'basic',
         ], ClientFactory::options([
             'servers' => ' a:11222, b:11222 ,,',
             'username' => 'admin',
@@ -32,6 +33,7 @@ final class ClientFactoryTest extends TestCase
             'tls' => ['enabled' => 'true', 'server_name' => 'grid', 'ca_file' => '/ca.pem', 'cert_file' => null, 'key_file' => ''],
             'timeout' => '2.5',
             'max_retries' => '3',
+            'intelligence' => 'BASIC',
         ]));
     }
 

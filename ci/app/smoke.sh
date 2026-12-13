@@ -26,6 +26,7 @@ infinispan:
     servers: '%env(INFINISPAN_SERVERS)%'
     username: '%env(INFINISPAN_USERNAME)%'
     password: '%env(INFINISPAN_PASSWORD)%'
+    intelligence: basic
 
 framework:
     cache:

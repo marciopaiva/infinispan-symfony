@@ -7,6 +7,13 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The `intelligence` option, passed to the extension's option of the
+  same name. `basic` keeps the client to `servers`, for a server in a
+  container whose announced address the application cannot reach.
+  Needs version 0.8 of the extension.
+
 ## [0.2.4] - 2026-12-12
 
 ### Changed
