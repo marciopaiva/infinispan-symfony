@@ -7,6 +7,11 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Accept version 0.8 of the infinispan extension, which adds an
+  `intelligence` option, and test against it in CI.
+
 ## [0.2.3] - 2026-12-11
 
 ### Added
