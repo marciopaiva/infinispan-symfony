@@ -7,6 +7,13 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-13
+
+### Changed
+
+- Accept version 0.9 of the infinispan extension, which adds
+  `Infinispan\ProtoStream`, and test against it in CI.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
