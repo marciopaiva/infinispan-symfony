@@ -64,6 +64,8 @@ final class InfinispanBundle extends AbstractBundle
                 ->scalarNode('timeout')->defaultValue(5)
                     ->info('Seconds allowed for connecting and for each operation.')->end()
                 ->scalarNode('max_retries')->defaultNull()->end()
+                ->scalarNode('intelligence')->defaultNull()
+                    ->info('basic sends every request to the servers above; needs version 0.8 of the extension.')->end()
                 ->arrayNode('caches')
                     ->addDefaultsIfNotSet()
                     ->info('The Infinispan caches the services use. They must exist on the server.')

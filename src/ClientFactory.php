@@ -62,6 +62,10 @@ final class ClientFactory
         if (is_numeric($config['max_retries'] ?? null)) {
             $options['max_retries'] = (int) $config['max_retries'];
         }
+        $intelligence = self::string($config['intelligence'] ?? null);
+        if ($intelligence !== null) {
+            $options['intelligence'] = strtolower($intelligence);
+        }
 
         return $options;
     }

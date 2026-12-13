@@ -99,6 +99,7 @@ infinispan:
         key_file: ~
     timeout: 5                      # seconds, for connecting and each operation
     max_retries: ~                  # the client's default when not set
+    intelligence: ~                 # basic: every request to the servers above
     caches:
         cache: symfony-cache
         sessions: symfony-sessions
@@ -114,6 +115,14 @@ infinispan:
 
 Any value can be an `%env()%` placeholder; the client is built from them
 when it is first used, not when the container is compiled.
+
+With the server in a container under Docker Desktop on macOS or Windows,
+Podman without root, or WSL, set `intelligence: basic`. The server
+announces the container's own address, which the application cannot
+reach, and without `basic` some operations wait for the timeout. It
+needs version 0.8 of the extension; the
+[extension's guide](https://marciopaiva.github.io/infinispan-php/#_basic_intelligence)
+explains why.
 
 ## What it does
 
