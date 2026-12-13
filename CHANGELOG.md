@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-12
+
 ### Changed
 
 - Accept version 0.8 of the infinispan extension, which adds an
