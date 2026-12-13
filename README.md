@@ -27,7 +27,7 @@ each Redis setting to its Infinispan counterpart and lists what has none.
 ## Install
 
 The extension comes first. [PIE](https://github.com/php/pie) 1.6 or newer
-installs a prebuilt binary (x86_64 and arm64, glibc 2.36+ or musl):
+installs a prebuilt binary (x86_64 and arm64, glibc 2.28+ or musl):
 
 ```sh
 pie install marciopaiva/infinispan-php
