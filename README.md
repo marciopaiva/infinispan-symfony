@@ -93,7 +93,7 @@ infinispan:
     sasl_mechanism: SCRAM-SHA-512   # or SCRAM-SHA-256, DIGEST-SHA-256, PLAIN (only over
                                     # TLS), or EXTERNAL (no username: the TLS client
                                     # certificate); SCRAM-SHA-256 and EXTERNAL need an
-                                    # extension later than 0.10.0
+                                    # extension 0.10.1 or later
     tls:
         enabled: false
         server_name: ~              # the first server's host
