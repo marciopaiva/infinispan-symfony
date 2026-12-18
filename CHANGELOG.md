@@ -8,6 +8,12 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `EXTERNAL` as the SASL mechanism, without a user name: the client
+  authenticates with the TLS client certificate. It needs a release of
+  the extension later than 0.10.0.
+
 ## [0.3.2] - 2026-12-13
 
 ### Changed

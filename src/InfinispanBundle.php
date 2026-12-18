@@ -50,7 +50,7 @@ final class InfinispanBundle extends AbstractBundle
                     ->info('Without a username, the client does not authenticate.')->end()
                 ->scalarNode('password')->defaultNull()->end()
                 ->scalarNode('sasl_mechanism')->defaultValue('SCRAM-SHA-512')
-                    ->info('SCRAM-SHA-512, SCRAM-SHA-256 (extension later than 0.10.0), DIGEST-SHA-256 or PLAIN. Use PLAIN only over TLS.')->end()
+                    ->info('SCRAM-SHA-512, SCRAM-SHA-256, DIGEST-SHA-256, PLAIN or EXTERNAL; the last takes no username and needs tls.cert_file and tls.key_file. SCRAM-SHA-256 and EXTERNAL need an extension later than 0.10.0. Use PLAIN only over TLS.')->end()
                 ->arrayNode('tls')
                     ->addDefaultsIfNotSet()
                     ->children()

@@ -34,13 +34,17 @@ final class ClientFactory
         $options = ['servers' => $servers === [] ? ['127.0.0.1:11222'] : $servers];
 
         $username = self::string($config['username'] ?? null);
+        $mechanism = self::string($config['sasl_mechanism'] ?? null);
         if ($username !== null) {
             $options['username'] = $username;
             $options['password'] = (string) ($config['password'] ?? '');
-            $mechanism = self::string($config['sasl_mechanism'] ?? null);
             if ($mechanism !== null) {
                 $options['sasl_mechanism'] = $mechanism;
             }
+        } elseif ($mechanism !== null && strtoupper($mechanism) === 'EXTERNAL') {
+            // EXTERNAL takes the identity from the TLS client certificate,
+            // so it comes without a user name.
+            $options['sasl_mechanism'] = $mechanism;
         }
 
         $tls = $config['tls'] ?? [];
